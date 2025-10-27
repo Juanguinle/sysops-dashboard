@@ -367,161 +367,161 @@
             </div>
 
             <!-- Card 5: Error Rate -->
-            <div class="card">
+            <div class="card" id="card-error-rate">
                 <div class="card-header">
                     <h2 class="card-title">Error Rate</h2>
-                    <div class="status-indicator status-healthy"></div>
+                    <div class="status-indicator status-healthy" id="errors-status-indicator"></div>
                 </div>
-                <div class="metric-value healthy">0.14%</div>
+                <div class="metric-value healthy" id="errors-rate-value">0.14%</div>
                 <div class="metric-label">Global error rate (last hour)</div>
                 <div class="metric-details">
                     <div class="detail-row">
                         <span class="detail-label">5xx Errors:</span>
-                        <span class="detail-value">24</span>
+                        <span class="detail-value" id="errors-5xx">24</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">4xx Errors:</span>
-                        <span class="detail-value">203</span>
+                        <span class="detail-value" id="errors-4xx">203</span>
                     </div>
                     <div class="detail-row">
-                        <span class="detail-label">Error Spike Alert:</span>
-                        <span class="detail-value good">None</span>
+                        <span class="detail-label">Total Errors:</span>
+                        <span class="detail-value" id="errors-total">227</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Top Failing Service:</span>
-                        <span class="detail-value">payment-gateway</span>
+                        <span class="detail-value" id="errors-top-service">payment-gateway</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Trend:</span>
-                        <span class="detail-value good">↓ 12% vs last hour</span>
+                        <span class="detail-value good" id="errors-trend">↓ 12% vs last hour</span>
                     </div>
                 </div>
             </div>
 
             <!-- Card 6: Infrastructure Costs -->
-            <div class="card">
+            <div class="card" id="card-costs">
                 <div class="card-header">
                     <h2 class="card-title">Infrastructure Costs</h2>
-                    <div class="status-indicator status-warning"></div>
+                    <div class="status-indicator status-warning" id="costs-status-indicator"></div>
                 </div>
-                <div class="metric-value warning">$18,420</div>
+                <div class="metric-value warning" id="costs-monthly-value">$18,420</div>
                 <div class="metric-label">Estimated monthly spend (MTD)</div>
                 <div class="metric-details">
                     <div class="detail-row">
                         <span class="detail-label">Compute:</span>
-                        <span class="detail-value">$12,340 (67%)</span>
+                        <span class="detail-value" id="costs-compute">$12,340 (67%)</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Storage:</span>
-                        <span class="detail-value">$3,890 (21%)</span>
+                        <span class="detail-value" id="costs-storage">$3,890 (21%)</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Network:</span>
-                        <span class="detail-value">$2,190 (12%)</span>
+                        <span class="detail-value" id="costs-network">$2,190 (12%)</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">vs Last Month:</span>
-                        <span class="detail-value bad">↑ 14%</span>
+                        <span class="detail-value bad" id="costs-vs-last-month">↑ 14%</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Budget Used:</span>
-                        <span class="detail-value">82%</span>
+                        <span class="detail-value" id="costs-budget-used">82%</span>
                     </div>
                 </div>
             </div>
 
             <!-- Card 7: Database Health -->
-            <div class="card">
+            <div class="card" id="card-database">
                 <div class="card-header">
                     <h2 class="card-title">Database Health</h2>
-                    <div class="status-indicator status-healthy"></div>
+                    <div class="status-indicator status-healthy" id="database-status-indicator"></div>
                 </div>
-                <div class="metric-value healthy">OPTIMAL</div>
+                <div class="metric-value healthy" id="database-status-value">OPTIMAL</div>
                 <div class="metric-label">All database instances healthy</div>
                 <div class="metric-details">
                     <div class="detail-row">
                         <span class="detail-label">Connections:</span>
-                        <span class="detail-value good">142/500 (28%)</span>
+                        <span class="detail-value good" id="database-connections">142/500 (28%)</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Avg Query Time:</span>
-                        <span class="detail-value good">8.3ms</span>
+                        <span class="detail-value good" id="database-query-time">8.3ms</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Replication Lag:</span>
-                        <span class="detail-value good">0.2s</span>
+                        <span class="detail-value good" id="database-replication-lag">0.2s</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Storage Used:</span>
-                        <span class="detail-value">67% (2.1TB/3.2TB)</span>
+                        <span class="detail-value" id="database-storage">67% (2.1TB/3.2TB)</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Slow Queries:</span>
-                        <span class="detail-value good">3 (last hour)</span>
+                        <span class="detail-value good" id="database-slow-queries">3 (last hour)</span>
                     </div>
                 </div>
             </div>
 
             <!-- Card 8: RabbitMQ -->
-            <div class="card">
+            <div class="card" id="card-rabbitmq">
                 <div class="card-header">
                     <h2 class="card-title">RabbitMQ</h2>
-                    <div class="status-indicator status-healthy"></div>
+                    <div class="status-indicator status-healthy" id="rabbitmq-status-indicator"></div>
                 </div>
-                <div class="metric-value healthy">2,847</div>
+                <div class="metric-value healthy" id="rabbitmq-message-rate">2,847</div>
                 <div class="metric-label">Messages per second</div>
                 <div class="metric-details">
                     <div class="detail-row">
                         <span class="detail-label">Queue Depth:</span>
-                        <span class="detail-value good">1,234 msgs</span>
+                        <span class="detail-value good" id="rabbitmq-queue-depth">1,234 msgs</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Consumers:</span>
-                        <span class="detail-value good">18/18 active</span>
+                        <span class="detail-value good" id="rabbitmq-consumers">18/18 active</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Unacked Messages:</span>
-                        <span class="detail-value good">47</span>
+                        <span class="detail-value good" id="rabbitmq-unacked">47</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Memory Usage:</span>
-                        <span class="detail-value">58% (2.9GB/5GB)</span>
+                        <span class="detail-value" id="rabbitmq-memory">58% (2.9GB/5GB)</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Connections:</span>
-                        <span class="detail-value good">42/100</span>
+                        <span class="detail-value good" id="rabbitmq-connections">42/100</span>
                     </div>
                 </div>
             </div>
 
             <!-- Card 9: Expirations & Renewals -->
-            <div class="card">
+            <div class="card" id="card-expirations">
                 <div class="card-header">
                     <h2 class="card-title">Expirations & Renewals</h2>
-                    <div class="status-indicator status-warning"></div>
+                    <div class="status-indicator status-warning" id="expirations-status-indicator"></div>
                 </div>
-                <div class="metric-value warning">7</div>
+                <div class="metric-value warning" id="expirations-total">7</div>
                 <div class="metric-label">Items requiring attention (30 days)</div>
                 <div class="metric-details">
                     <div class="detail-row">
                         <span class="detail-label">SSL Certificates:</span>
-                        <span class="detail-value">3 (14d, 22d, 28d)</span>
+                        <span class="detail-value" id="expirations-ssl">3 expiring</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Service Plans:</span>
-                        <span class="detail-value">2 (NewRelic, Datadog)</span>
+                        <span class="detail-value" id="expirations-plans">2 expiring</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">API Keys:</span>
-                        <span class="detail-value good">1 (GitHub token)</span>
+                        <span class="detail-value good" id="expirations-keys">1 expiring</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Domain Names:</span>
-                        <span class="detail-value good">1 (api.company.com)</span>
+                        <span class="detail-value good" id="expirations-domains">1 expiring</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Expired:</span>
-                        <span class="detail-value bad">0</span>
+                        <span class="detail-value good" id="expirations-expired">0</span>
                     </div>
                 </div>
             </div>
@@ -870,6 +870,325 @@
         }
 
         /**
+         * Update Error Rate Card (Card 5)
+         */
+        async function updateErrorRate() {
+            try {
+                const response = await fetch(`${API_BASE}/api/errors/rate`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Update status indicator
+                const indicator = document.getElementById('errors-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(data.status)}`;
+                
+                // Update error rate value
+                const rateEl = document.getElementById('errors-rate-value');
+                rateEl.textContent = data.metrics.errorRate.formatted;
+                rateEl.className = `metric-value ${getMetricClass(data.status)}`;
+                
+                // Update 5xx errors
+                const errors5xxEl = document.getElementById('errors-5xx');
+                errors5xxEl.textContent = data.metrics.errors5xx;
+                errors5xxEl.className = `detail-value ${data.metrics.errors5xx > 30 ? 'bad' : ''}`;
+                
+                // Update 4xx errors
+                const errors4xxEl = document.getElementById('errors-4xx');
+                errors4xxEl.textContent = data.metrics.errors4xx;
+                errors4xxEl.className = 'detail-value';
+                
+                // Update total errors
+                const totalErrorsEl = document.getElementById('errors-total');
+                totalErrorsEl.textContent = data.metrics.totalErrors;
+                totalErrorsEl.className = 'detail-value';
+                
+                // Update top failing service
+                const topServiceEl = document.getElementById('errors-top-service');
+                topServiceEl.textContent = data.metrics.topFailingService;
+                topServiceEl.className = 'detail-value';
+                
+                // Update trend
+                const trendEl = document.getElementById('errors-trend');
+                const trendIcon = data.metrics.trend === 'down' ? '↓' : '↑';
+                const trendClass = data.metrics.trend === 'down' ? 'good' : 'bad';
+                trendEl.textContent = `${trendIcon} ${data.metrics.trendPercentage}% vs last hour`;
+                trendEl.className = `detail-value ${trendClass}`;
+                
+                console.log('✓ Error rate updated', { 
+                    errorRate: data.metrics.errorRate.value,
+                    errors5xx: data.metrics.errors5xx,
+                    cached: data.cached 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update error rate:', error);
+            }
+        }
+
+        /**
+         * Update Infrastructure Costs Card (Card 6)
+         */
+        async function updateCosts() {
+            try {
+                const response = await fetch(`${API_BASE}/api/costs/summary`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Update status indicator
+                const indicator = document.getElementById('costs-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(data.status)}`;
+                
+                // Update monthly spend
+                const monthlyEl = document.getElementById('costs-monthly-value');
+                monthlyEl.textContent = data.metrics.monthlySpend.formatted;
+                monthlyEl.className = `metric-value ${getMetricClass(data.status)}`;
+                
+                // Update compute
+                const computeEl = document.getElementById('costs-compute');
+                computeEl.textContent = `$${data.metrics.breakdown.compute.value.toLocaleString()} (${data.metrics.breakdown.compute.percentage}%)`;
+                computeEl.className = 'detail-value';
+                
+                // Update storage
+                const storageEl = document.getElementById('costs-storage');
+                storageEl.textContent = `$${data.metrics.breakdown.storage.value.toLocaleString()} (${data.metrics.breakdown.storage.percentage}%)`;
+                storageEl.className = 'detail-value';
+                
+                // Update network
+                const networkEl = document.getElementById('costs-network');
+                networkEl.textContent = `$${data.metrics.breakdown.network.value.toLocaleString()} (${data.metrics.breakdown.network.percentage}%)`;
+                networkEl.className = 'detail-value';
+                
+                // Update vs last month
+                const vsLastMonthEl = document.getElementById('costs-vs-last-month');
+                const vsIcon = data.metrics.vsLastMonth > 0 ? '↑' : '↓';
+                const vsClass = data.metrics.vsLastMonth > 10 ? 'bad' : data.metrics.vsLastMonth > 0 ? 'warning' : 'good';
+                vsLastMonthEl.textContent = `${vsIcon} ${Math.abs(data.metrics.vsLastMonth)}%`;
+                vsLastMonthEl.className = `detail-value ${vsClass}`;
+                
+                // Update budget used
+                const budgetEl = document.getElementById('costs-budget-used');
+                budgetEl.textContent = `${data.metrics.budgetUsed}%`;
+                budgetEl.className = `detail-value ${
+                    data.metrics.budgetUsed > 90 ? 'bad' : 
+                    data.metrics.budgetUsed > 70 ? 'warning' : 'good'
+                }`;
+                
+                console.log('✓ Costs updated', { 
+                    monthlySpend: data.metrics.monthlySpend.value,
+                    budgetUsed: data.metrics.budgetUsed,
+                    cached: data.cached 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update costs:', error);
+            }
+        }
+
+        /**
+         * Update Database Health Card (Card 7)
+         */
+        async function updateDatabase() {
+            try {
+                const response = await fetch(`${API_BASE}/api/database/health`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Update status indicator
+                const indicator = document.getElementById('database-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(data.status)}`;
+                
+                // Update status value
+                const statusEl = document.getElementById('database-status-value');
+                statusEl.textContent = data.statusText;
+                statusEl.className = `metric-value ${getMetricClass(data.status)}`;
+                
+                // Update connections
+                const connectionsEl = document.getElementById('database-connections');
+                connectionsEl.textContent = `${data.metrics.connections.formatted} (${data.metrics.connections.percentage}%)`;
+                connectionsEl.className = `detail-value ${
+                    data.metrics.connections.percentage > 80 ? 'bad' :
+                    data.metrics.connections.percentage > 60 ? 'warning' : 'good'
+                }`;
+                
+                // Update query time
+                const queryTimeEl = document.getElementById('database-query-time');
+                queryTimeEl.textContent = data.metrics.queryTime.formatted;
+                queryTimeEl.className = `detail-value ${
+                    data.metrics.queryTime.value > 20 ? 'bad' :
+                    data.metrics.queryTime.value > 10 ? 'warning' : 'good'
+                }`;
+                
+                // Update replication lag
+                const replicationLagEl = document.getElementById('database-replication-lag');
+                replicationLagEl.textContent = data.metrics.replicationLag.formatted;
+                replicationLagEl.className = `detail-value ${
+                    data.metrics.replicationLag.value > 1 ? 'bad' :
+                    data.metrics.replicationLag.value > 0.5 ? 'warning' : 'good'
+                }`;
+                
+                // Update storage
+                const storageEl = document.getElementById('database-storage');
+                storageEl.textContent = data.metrics.storage.formatted;
+                storageEl.className = `detail-value ${
+                    data.metrics.storage.used > 80 ? 'bad' :
+                    data.metrics.storage.used > 70 ? 'warning' : ''
+                }`;
+                
+                // Update slow queries
+                const slowQueriesEl = document.getElementById('database-slow-queries');
+                slowQueriesEl.textContent = `${data.metrics.slowQueries} (last hour)`;
+                slowQueriesEl.className = `detail-value ${data.metrics.slowQueries < 10 ? 'good' : 'warning'}`;
+                
+                console.log('✓ Database health updated', { 
+                    status: data.status,
+                    connections: data.metrics.connections.percentage,
+                    cached: data.cached 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update database health:', error);
+            }
+        }
+
+        /**
+         * Update RabbitMQ Card (Card 8)
+         */
+        async function updateRabbitMQ() {
+            try {
+                const response = await fetch(`${API_BASE}/api/rabbitmq/status`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Update status indicator
+                const indicator = document.getElementById('rabbitmq-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(data.status)}`;
+                
+                // Update message rate
+                const messageRateEl = document.getElementById('rabbitmq-message-rate');
+                messageRateEl.textContent = data.metrics.messageRate.value.toLocaleString();
+                messageRateEl.className = `metric-value ${getMetricClass(data.status)}`;
+                
+                // Update queue depth
+                const queueDepthEl = document.getElementById('rabbitmq-queue-depth');
+                queueDepthEl.textContent = data.metrics.queueDepth.formatted;
+                queueDepthEl.className = `detail-value ${
+                    data.metrics.queueDepth.value > 10000 ? 'bad' :
+                    data.metrics.queueDepth.value > 5000 ? 'warning' : 'good'
+                }`;
+                
+                // Update consumers
+                const consumersEl = document.getElementById('rabbitmq-consumers');
+                consumersEl.textContent = `${data.metrics.consumers.formatted} active`;
+                consumersEl.className = `detail-value ${
+                    data.metrics.consumers.active < data.metrics.consumers.total ? 'warning' : 'good'
+                }`;
+                
+                // Update unacked messages
+                const unackedEl = document.getElementById('rabbitmq-unacked');
+                unackedEl.textContent = data.metrics.unacked;
+                unackedEl.className = `detail-value ${data.metrics.unacked > 1000 ? 'warning' : 'good'}`;
+                
+                // Update memory usage
+                const memoryEl = document.getElementById('rabbitmq-memory');
+                memoryEl.textContent = data.metrics.memory.formatted;
+                memoryEl.className = `detail-value ${
+                    data.metrics.memory.used > 85 ? 'bad' :
+                    data.metrics.memory.used > 70 ? 'warning' : ''
+                }`;
+                
+                // Update connections
+                const connectionsEl = document.getElementById('rabbitmq-connections');
+                connectionsEl.textContent = data.metrics.connections.formatted;
+                connectionsEl.className = `detail-value ${
+                    data.metrics.connections.current > 80 ? 'warning' : 'good'
+                }`;
+                
+                console.log('✓ RabbitMQ updated', { 
+                    messageRate: data.metrics.messageRate.value,
+                    queueDepth: data.metrics.queueDepth.value,
+                    cached: data.cached 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update RabbitMQ:', error);
+            }
+        }
+
+        /**
+         * Update Expirations Card (Card 9)
+         */
+        async function updateExpirations() {
+            try {
+                const response = await fetch(`${API_BASE}/api/expirations/summary`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Update status indicator
+                const indicator = document.getElementById('expirations-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(data.status)}`;
+                
+                // Update total
+                const totalEl = document.getElementById('expirations-total');
+                totalEl.textContent = data.summary.total;
+                totalEl.className = `metric-value ${getMetricClass(data.status)}`;
+                
+                // Update SSL certificates
+                const sslEl = document.getElementById('expirations-ssl');
+                sslEl.textContent = `${data.summary.sslCerts} expiring`;
+                sslEl.className = `detail-value ${data.summary.sslCerts > 0 ? 'warning' : 'good'}`;
+                
+                // Update service plans
+                const plansEl = document.getElementById('expirations-plans');
+                plansEl.textContent = `${data.summary.servicePlans} expiring`;
+                plansEl.className = `detail-value ${data.summary.servicePlans > 0 ? 'warning' : 'good'}`;
+                
+                // Update API keys
+                const keysEl = document.getElementById('expirations-keys');
+                keysEl.textContent = `${data.summary.apiKeys} expiring`;
+                keysEl.className = `detail-value ${data.summary.apiKeys > 0 ? 'warning' : 'good'}`;
+                
+                // Update domains
+                const domainsEl = document.getElementById('expirations-domains');
+                domainsEl.textContent = `${data.summary.domains} expiring`;
+                domainsEl.className = `detail-value ${data.summary.domains > 0 ? 'warning' : 'good'}`;
+                
+                // Update expired
+                const expiredEl = document.getElementById('expirations-expired');
+                expiredEl.textContent = data.summary.expired;
+                expiredEl.className = `detail-value ${data.summary.expired === 0 ? 'good' : 'bad'}`;
+                
+                console.log('✓ Expirations updated', { 
+                    total: data.summary.total,
+                    expired: data.summary.expired,
+                    cached: data.cached 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update expirations:', error);
+            }
+        }
+
+        /**
          * Initialize dashboard
          */
         async function initDashboard() {
@@ -881,6 +1200,11 @@
             await updateDeployments();
             await updateIncidents();
             await updatePerformance();
+            await updateErrorRate();
+            await updateCosts();
+            await updateDatabase();
+            await updateRabbitMQ();
+            await updateExpirations();
             
             // Setup auto-refresh
             setInterval(() => {
@@ -889,6 +1213,11 @@
                 updateDeployments();
                 updateIncidents();
                 updatePerformance();
+                updateErrorRate();
+                updateCosts();
+                updateDatabase();
+                updateRabbitMQ();
+                updateExpirations();
             }, REFRESH_INTERVAL);
             
             console.log(`✓ Dashboard initialized. Auto-refresh: ${REFRESH_INTERVAL / 1000}s`);
