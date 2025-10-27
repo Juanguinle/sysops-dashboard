@@ -1,0 +1,153 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RabbitMQ Overview",
+  "description": "Schema for RabbitMQ Management API /api/overview response",
+  "type": "object",
+  "properties": {
+    "management_version": {
+      "type": "string",
+      "description": "RabbitMQ Management plugin version"
+    },
+    "rates_mode": {
+      "type": "string",
+      "enum": ["basic", "detailed", "none"],
+      "description": "Message rate calculation mode"
+    },
+    "message_stats": {
+      "type": "object",
+      "properties": {
+        "publish": {
+          "type": "integer",
+          "description": "Total messages published"
+        },
+        "publish_details": {
+          "type": "object",
+          "properties": {
+            "rate": {
+              "type": "number",
+              "description": "Messages published per second"
+            }
+          }
+        },
+        "deliver_get": {
+          "type": "integer",
+          "description": "Total messages delivered"
+        },
+        "deliver_get_details": {
+          "type": "object",
+          "properties": {
+            "rate": {
+              "type": "number",
+              "description": "Messages delivered per second"
+            }
+          }
+        },
+        "ack": {
+          "type": "integer",
+          "description": "Total acknowledged messages"
+        },
+        "ack_details": {
+          "type": "object",
+          "properties": {
+            "rate": {
+              "type": "number",
+              "description": "Messages acknowledged per second"
+            }
+          }
+        }
+      }
+    },
+    "queue_totals": {
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "integer",
+          "description": "Total messages across all queues"
+        },
+        "messages_ready": {
+          "type": "integer",
+          "description": "Messages ready for delivery"
+        },
+        "messages_unacknowledged": {
+          "type": "integer",
+          "description": "Messages delivered but not yet acknowledged"
+        }
+      },
+      "required": ["messages", "messages_ready", "messages_unacknowledged"]
+    },
+    "object_totals": {
+      "type": "object",
+      "properties": {
+        "consumers": {
+          "type": "integer",
+          "description": "Total number of consumers"
+        },
+        "queues": {
+          "type": "integer",
+          "description": "Total number of queues"
+        },
+        "exchanges": {
+          "type": "integer",
+          "description": "Total number of exchanges"
+        },
+        "connections": {
+          "type": "integer",
+          "description": "Total number of connections"
+        },
+        "channels": {
+          "type": "integer",
+          "description": "Total number of channels"
+        }
+      }
+    },
+    "node": {
+      "type": "string",
+      "description": "Node name"
+    },
+    "statistics_db_event_queue": {
+      "type": "integer",
+      "description": "Statistics database event queue length"
+    },
+    "listeners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "ip_address": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "port": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": ["queue_totals", "object_totals"]
+}

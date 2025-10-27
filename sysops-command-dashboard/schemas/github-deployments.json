@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GitHub Deployments",
+  "description": "Schema for GitHub /repos/{owner}/{repo}/deployments response",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer",
+        "description": "Deployment ID"
+      },
+      "sha": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{40}$",
+        "description": "Commit SHA"
+      },
+      "ref": {
+        "type": "string",
+        "description": "Branch or tag ref"
+      },
+      "task": {
+        "type": "string",
+        "description": "Deployment task (deploy, release, etc.)"
+      },
+      "payload": {
+        "type": ["object", "string"],
+        "description": "Deployment metadata"
+      },
+      "environment": {
+        "type": "string",
+        "description": "Target environment (production, staging, etc.)"
+      },
+      "description": {
+        "type": ["string", "null"],
+        "description": "Deployment description"
+      },
+      "creator": {
+        "type": "object",
+        "properties": {
+          "login": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "avatar_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": ["login", "id"]
+      },
+      "created_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Deployment creation timestamp"
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Deployment update timestamp"
+      },
+      "statuses_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL to fetch deployment statuses"
+      },
+      "repository_url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "transient_environment": {
+        "type": "boolean",
+        "description": "Whether environment is temporary"
+      },
+      "production_environment": {
+        "type": "boolean",
+        "description": "Whether environment is production"
+      }
+    },
+    "required": ["id", "sha", "ref", "environment", "created_at", "creator"]
+  }
+}

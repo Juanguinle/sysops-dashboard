@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AWS EKS Cluster Status",
+  "description": "Schema for aws eks describe-cluster output",
+  "type": "object",
+  "properties": {
+    "cluster": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Cluster name"
+        },
+        "arn": {
+          "type": "string",
+          "description": "Cluster ARN"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Cluster creation timestamp"
+        },
+        "version": {
+          "type": "string",
+          "description": "Kubernetes version"
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "description": "API server endpoint"
+        },
+        "resourcesVpcConfig": {
+          "type": "object",
+          "properties": {
+            "subnetIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "securityGroupIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "vpcId": {
+              "type": "string"
+            },
+            "endpointPublicAccess": {
+              "type": "boolean"
+            },
+            "endpointPrivateAccess": {
+              "type": "boolean"
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["CREATING", "ACTIVE", "DELETING", "FAILED", "UPDATING"],
+          "description": "Cluster status"
+        },
+        "health": {
+          "type": "object",
+          "properties": {
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "resourceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "platformVersion": {
+          "type": "string",
+          "description": "EKS platform version"
+        }
+      },
+      "required": ["name", "arn", "version", "endpoint", "status"]
+    }
+  },
+  "required": ["cluster"]
+}

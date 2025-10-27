@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RDS Database Metrics",
+  "description": "Schema for AWS RDS CloudWatch metrics aggregation",
+  "type": "object",
+  "properties": {
+    "DBInstanceIdentifier": {
+      "type": "string",
+      "description": "Database instance identifier"
+    },
+    "Engine": {
+      "type": "string",
+      "description": "Database engine (postgres, mysql, etc.)"
+    },
+    "DBInstanceStatus": {
+      "type": "string",
+      "enum": ["available", "backing-up", "creating", "deleted", "deleting", "failed", "maintenance", "modifying", "rebooting", "renaming", "resetting-master-credentials", "restore-error", "starting", "stopped", "stopping", "storage-full", "upgrading"],
+      "description": "Current database instance status"
+    },
+    "Endpoint": {
+      "type": "object",
+      "properties": {
+        "Address": {
+          "type": "string"
+        },
+        "Port": {
+          "type": "integer"
+        }
+      }
+    },
+    "AllocatedStorage": {
+      "type": "integer",
+      "description": "Allocated storage in GB"
+    },
+    "StorageUsed": {
+      "type": "number",
+      "description": "Storage used in GB"
+    },
+    "StorageUtilization": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Storage utilization percentage"
+    },
+    "ConnectionMetrics": {
+      "type": "object",
+      "properties": {
+        "DatabaseConnections": {
+          "type": "integer",
+          "description": "Current number of database connections"
+        },
+        "MaxConnections": {
+          "type": "integer",
+          "description": "Maximum allowed connections"
+        },
+        "ConnectionUtilization": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Connection pool utilization percentage"
+        }
+      },
+      "required": ["DatabaseConnections", "MaxConnections"]
+    },
+    "PerformanceMetrics": {
+      "type": "object",
+      "properties": {
+        "CPUUtilization": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "CPU utilization percentage"
+        },
+        "FreeableMemory": {
+          "type": "number",
+          "description": "Available memory in bytes"
+        },
+        "ReadLatency": {
+          "type": "number",
+          "description": "Average read latency in milliseconds"
+        },
+        "WriteLatency": {
+          "type": "number",
+          "description": "Average write latency in milliseconds"
+        },
+        "ReadIOPS": {
+          "type": "number",
+          "description": "Read IOPS"
+        },
+        "WriteIOPS": {
+          "type": "number",
+          "description": "Write IOPS"
+        }
+      }
+    },
+    "ReplicationMetrics": {
+      "type": "object",
+      "properties": {
+        "ReplicaLag": {
+          "type": "number",
+          "description": "Replication lag in seconds"
+        },
+        "ReadReplicaSourceDBInstanceIdentifier": {
+          "type": "string",
+          "description": "Source database for read replica"
+        }
+      }
+    },
+    "QueryMetrics": {
+      "type": "object",
+      "properties": {
+        "AverageQueryTime": {
+          "type": "number",
+          "description": "Average query execution time in milliseconds"
+        },
+        "SlowQueryCount": {
+          "type": "integer",
+          "description": "Number of slow queries (>1s) in last period"
+        },
+        "QueriesPerSecond": {
+          "type": "number",
+          "description": "Queries executed per second"
+        }
+      }
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of metrics collection"
+    }
+  },
+  "required": ["DBInstanceIdentifier", "DBInstanceStatus", "ConnectionMetrics", "PerformanceMetrics"]
+}

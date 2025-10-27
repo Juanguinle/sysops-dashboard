@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysOps Command Dashboard - L0 Executive Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .last-updated {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 116, 139, 0.2);
+            border-radius: 12px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(100, 116, 139, 0.4);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-healthy {
+            background: #10b981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+        }
+
+        .status-warning {
+            background: #f59e0b;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+        }
+
+        .status-critical {
+            background: #ef4444;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-value.healthy {
+            color: #10b981;
+        }
+
+        .metric-value.warning {
+            color: #f59e0b;
+        }
+
+        .metric-value.critical {
+            color: #ef4444;
+        }
+
+        .metric-value.neutral {
+            color: #3b82f6;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+
+        .metric-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(100, 116, 139, 0.2);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+        }
+
+        .detail-label {
+            color: #94a3b8;
+        }
+
+        .detail-value {
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        .detail-value.good {
+            color: #10b981;
+        }
+
+        .detail-value.bad {
+            color: #ef4444;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-green {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-yellow {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-red {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-blue {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-value {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SysOps Command Dashboard</h1>
+            <div class="subtitle">
+                <span>L0: Executive Summary</span>
+                <span>•</span>
+                <span class="badge badge-green">Production</span>
+            </div>
+            <div class="last-updated" id="last-updated">Last updated: Loading... (60s refresh)</div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Card 1: Cluster Health -->
+            <div class="card" id="card-cluster-health">
+                <div class="card-header">
+                    <h2 class="card-title">Cluster Health</h2>
+                    <div class="status-indicator status-healthy" id="cluster-status-indicator"></div>
+                </div>
+                <div class="metric-value healthy" id="cluster-status-value">HEALTHY</div>
+                <div class="metric-label" id="cluster-status-label">All systems operational</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Nodes:</span>
+                        <span class="detail-value good" id="cluster-nodes">12/12 Ready</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Pods:</span>
+                        <span class="detail-value good" id="cluster-pods">247/250 Running</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Availability:</span>
+                        <span class="detail-value good" id="cluster-availability">99.97%</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">CPU Usage:</span>
+                        <span class="detail-value" id="cluster-cpu">68%</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Memory Usage:</span>
+                        <span class="detail-value" id="cluster-memory">72%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Active Deployments -->
+            <div class="card" id="card-deployments">
+                <div class="card-header">
+                    <h2 class="card-title">Active Deployments</h2>
+                    <div class="status-indicator status-healthy" id="deployments-status-indicator"></div>
+                </div>
+                <div class="metric-value neutral" id="deployments-total">8</div>
+                <div class="metric-label">Deployments in last 24 hours</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Successful:</span>
+                        <span class="detail-value good" id="deployments-successful">7</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Failed:</span>
+                        <span class="detail-value bad" id="deployments-failed">1</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">In Progress:</span>
+                        <span class="detail-value" id="deployments-in-progress">0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Success Rate:</span>
+                        <span class="detail-value good" id="deployments-success-rate">87.5%</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Latest:</span>
+                        <span class="detail-value" id="deployments-latest">api-gateway v2.4.1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Incidents -->
+            <div class="card" id="card-incidents">
+                <div class="card-header">
+                    <h2 class="card-title">Incidents (24h)</h2>
+                    <div class="status-indicator status-warning" id="incidents-status-indicator"></div>
+                </div>
+                <div class="metric-value warning" id="incidents-total">3</div>
+                <div class="metric-label">Active incidents requiring attention</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Critical:</span>
+                        <span class="detail-value bad" id="incidents-critical">0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">High:</span>
+                        <span class="detail-value" id="incidents-high">2</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Medium:</span>
+                        <span class="detail-value" id="incidents-medium">1</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Resolved:</span>
+                        <span class="detail-value good" id="incidents-resolved">12</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">MTTR:</span>
+                        <span class="detail-value" id="incidents-mttr">14m</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Application Performance -->
+            <div class="card" id="card-performance">
+                <div class="card-header">
+                    <h2 class="card-title">Application Performance</h2>
+                    <div class="status-indicator status-healthy" id="performance-status-indicator"></div>
+                </div>
+                <div class="metric-value healthy" id="performance-response-time">142ms</div>
+                <div class="metric-label">Average response time (P95)</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Apdex Score:</span>
+                        <span class="detail-value good" id="performance-apdex">0.94</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Throughput:</span>
+                        <span class="detail-value" id="performance-throughput">2,847 req/min</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Error Rate:</span>
+                        <span class="detail-value good" id="performance-error-rate">0.14%</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Latency Trend:</span>
+                        <span class="detail-value good" id="performance-trend">↓ 8% vs yesterday</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Error Rate -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Error Rate</h2>
+                    <div class="status-indicator status-healthy"></div>
+                </div>
+                <div class="metric-value healthy">0.14%</div>
+                <div class="metric-label">Global error rate (last hour)</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">5xx Errors:</span>
+                        <span class="detail-value">24</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">4xx Errors:</span>
+                        <span class="detail-value">203</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Error Spike Alert:</span>
+                        <span class="detail-value good">None</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Top Failing Service:</span>
+                        <span class="detail-value">payment-gateway</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Trend:</span>
+                        <span class="detail-value good">↓ 12% vs last hour</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Infrastructure Costs -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Infrastructure Costs</h2>
+                    <div class="status-indicator status-warning"></div>
+                </div>
+                <div class="metric-value warning">$18,420</div>
+                <div class="metric-label">Estimated monthly spend (MTD)</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Compute:</span>
+                        <span class="detail-value">$12,340 (67%)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Storage:</span>
+                        <span class="detail-value">$3,890 (21%)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Network:</span>
+                        <span class="detail-value">$2,190 (12%)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">vs Last Month:</span>
+                        <span class="detail-value bad">↑ 14%</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Budget Used:</span>
+                        <span class="detail-value">82%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Database Health -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Database Health</h2>
+                    <div class="status-indicator status-healthy"></div>
+                </div>
+                <div class="metric-value healthy">OPTIMAL</div>
+                <div class="metric-label">All database instances healthy</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Connections:</span>
+                        <span class="detail-value good">142/500 (28%)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Avg Query Time:</span>
+                        <span class="detail-value good">8.3ms</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Replication Lag:</span>
+                        <span class="detail-value good">0.2s</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Storage Used:</span>
+                        <span class="detail-value">67% (2.1TB/3.2TB)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Slow Queries:</span>
+                        <span class="detail-value good">3 (last hour)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8: RabbitMQ -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">RabbitMQ</h2>
+                    <div class="status-indicator status-healthy"></div>
+                </div>
+                <div class="metric-value healthy">2,847</div>
+                <div class="metric-label">Messages per second</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Queue Depth:</span>
+                        <span class="detail-value good">1,234 msgs</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Consumers:</span>
+                        <span class="detail-value good">18/18 active</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Unacked Messages:</span>
+                        <span class="detail-value good">47</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Memory Usage:</span>
+                        <span class="detail-value">58% (2.9GB/5GB)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Connections:</span>
+                        <span class="detail-value good">42/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 9: Expirations & Renewals -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Expirations & Renewals</h2>
+                    <div class="status-indicator status-warning"></div>
+                </div>
+                <div class="metric-value warning">7</div>
+                <div class="metric-label">Items requiring attention (30 days)</div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span class="detail-label">SSL Certificates:</span>
+                        <span class="detail-value">3 (14d, 22d, 28d)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Service Plans:</span>
+                        <span class="detail-value">2 (NewRelic, Datadog)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">API Keys:</span>
+                        <span class="detail-value good">1 (GitHub token)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Domain Names:</span>
+                        <span class="detail-value good">1 (api.company.com)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Expired:</span>
+                        <span class="detail-value bad">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>SysOps Command Dashboard v0.1.0 | Data aggregated from NewRelic, AWS EKS, GitHub, Slack</p>
+            <p>Click any card to drill down to detailed metrics</p>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * SysOps Dashboard - Dynamic Data Integration
+         * Fetches real-time data from backend API and updates cards
+         */
+
+        const API_BASE = '';  // Same origin (served by Express)
+        const REFRESH_INTERVAL = 60000; // 60 seconds
+
+        /**
+         * Update last updated timestamp
+         */
+        function updateTimestamp() {
+            const now = new Date();
+            const formatted = now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
+            document.getElementById('last-updated').textContent = 
+                `Last updated: ${formatted} (60s refresh)`;
+        }
+
+        /**
+         * Get status class name from API status
+         */
+        function getStatusClass(status) {
+            const statusMap = {
+                'healthy': 'status-healthy',
+                'warning': 'status-warning',
+                'critical': 'status-critical'
+            };
+            return statusMap[status] || 'status-healthy';
+        }
+
+        /**
+         * Get metric value class from status
+         */
+        function getMetricClass(status) {
+            return status; // healthy, warning, critical match our CSS
+        }
+
+        /**
+         * Get detail value class based on threshold
+         */
+        function getDetailClass(value, type) {
+            if (type === 'resource') {
+                // CPU/Memory thresholds
+                if (value >= 90) return 'bad';
+                if (value >= 80) return 'warning';
+                return 'good';
+            }
+            if (type === 'availability') {
+                if (value >= 99.9) return 'good';
+                if (value >= 99.0) return 'warning';
+                return 'bad';
+            }
+            return 'good';
+        }
+
+        /**
+         * Update Cluster Health Card (Card 1)
+         */
+        async function updateClusterHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/api/cluster/health`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Update status indicator
+                const indicator = document.getElementById('cluster-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(data.status)}`;
+                
+                // Update main status value
+                const statusValue = document.getElementById('cluster-status-value');
+                statusValue.textContent = data.statusText;
+                statusValue.className = `metric-value ${getMetricClass(data.status)}`;
+                
+                // Update status label
+                const statusLabel = document.getElementById('cluster-status-label');
+                statusLabel.textContent = data.status === 'healthy' 
+                    ? 'All systems operational'
+                    : data.status === 'warning'
+                    ? 'Some issues detected'
+                    : 'Critical issues detected';
+                
+                // Update nodes
+                const nodesEl = document.getElementById('cluster-nodes');
+                nodesEl.textContent = data.nodes.status;
+                nodesEl.className = `detail-value ${data.nodes.ready === data.nodes.total ? 'good' : 'warning'}`;
+                
+                // Update pods
+                const podsEl = document.getElementById('cluster-pods');
+                podsEl.textContent = data.pods.status;
+                const podReadiness = data.pods.running / data.pods.total;
+                podsEl.className = `detail-value ${podReadiness >= 0.95 ? 'good' : 'warning'}`;
+                
+                // Update availability
+                const availEl = document.getElementById('cluster-availability');
+                availEl.textContent = data.availability.formatted;
+                availEl.className = `detail-value ${getDetailClass(data.availability.value, 'availability')}`;
+                
+                // Update CPU
+                const cpuEl = document.getElementById('cluster-cpu');
+                cpuEl.textContent = data.resources.cpu.formatted;
+                cpuEl.className = `detail-value ${getDetailClass(data.resources.cpu.usage, 'resource')}`;
+                
+                // Update Memory
+                const memoryEl = document.getElementById('cluster-memory');
+                memoryEl.textContent = data.resources.memory.formatted;
+                memoryEl.className = `detail-value ${getDetailClass(data.resources.memory.usage, 'resource')}`;
+                
+                console.log('✓ Cluster health updated', { 
+                    status: data.status, 
+                    cached: data.cached,
+                    timestamp: data.timestamp 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update cluster health:', error);
+                
+                // Show error state
+                const statusValue = document.getElementById('cluster-status-value');
+                statusValue.textContent = 'ERROR';
+                statusValue.className = 'metric-value critical';
+                
+                const statusLabel = document.getElementById('cluster-status-label');
+                statusLabel.textContent = 'Failed to fetch data';
+            }
+        }
+
+        /**
+         * Update Deployments Card (Card 2)
+         */
+        async function updateDeployments() {
+            try {
+                const response = await fetch(`${API_BASE}/api/deployments/recent`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Determine status based on success rate
+                let status = 'healthy';
+                if (data.stats.failed > 2 || data.stats.successRate < 80) {
+                    status = 'critical';
+                } else if (data.stats.failed > 0 || data.stats.successRate < 95) {
+                    status = 'warning';
+                }
+                
+                // Update status indicator
+                const indicator = document.getElementById('deployments-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(status)}`;
+                
+                // Update total deployments
+                const totalEl = document.getElementById('deployments-total');
+                totalEl.textContent = data.stats.total;
+                totalEl.className = 'metric-value neutral';
+                
+                // Update successful count
+                const successfulEl = document.getElementById('deployments-successful');
+                successfulEl.textContent = data.stats.successful;
+                successfulEl.className = 'detail-value good';
+                
+                // Update failed count
+                const failedEl = document.getElementById('deployments-failed');
+                failedEl.textContent = data.stats.failed;
+                failedEl.className = `detail-value ${data.stats.failed === 0 ? 'good' : 'bad'}`;
+                
+                // Update in progress count
+                const inProgressEl = document.getElementById('deployments-in-progress');
+                inProgressEl.textContent = data.stats.inProgress;
+                inProgressEl.className = `detail-value ${data.stats.inProgress > 0 ? 'warning' : ''}`;
+                
+                // Update success rate
+                const successRateEl = document.getElementById('deployments-success-rate');
+                successRateEl.textContent = `${data.stats.successRate}%`;
+                successRateEl.className = `detail-value ${
+                    data.stats.successRate >= 95 ? 'good' : 
+                    data.stats.successRate >= 80 ? 'warning' : 'bad'
+                }`;
+                
+                // Update latest deployment
+                const latestEl = document.getElementById('deployments-latest');
+                if (data.stats.latest) {
+                    latestEl.textContent = `${data.stats.latest.service} ${data.stats.latest.version}`;
+                    latestEl.className = `detail-value ${
+                        data.stats.latest.status === 'success' ? 'good' : 'bad'
+                    }`;
+                } else {
+                    latestEl.textContent = 'None';
+                }
+                
+                console.log('✓ Deployments updated', { 
+                    total: data.stats.total,
+                    successRate: data.stats.successRate,
+                    cached: data.cached 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update deployments:', error);
+                
+                // Show error state
+                const totalEl = document.getElementById('deployments-total');
+                totalEl.textContent = 'ERROR';
+                totalEl.className = 'metric-value critical';
+            }
+        }
+
+        /**
+         * Update Incidents Card (Card 3)
+         */
+        async function updateIncidents() {
+            try {
+                const response = await fetch(`${API_BASE}/api/incidents/active`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Determine status based on severity
+                let status = 'healthy';
+                if (data.stats.critical > 0) {
+                    status = 'critical';
+                } else if (data.stats.high > 0 || data.stats.total > 5) {
+                    status = 'warning';
+                }
+                
+                // Update status indicator
+                const indicator = document.getElementById('incidents-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(status)}`;
+                
+                // Update total
+                const totalEl = document.getElementById('incidents-total');
+                totalEl.textContent = data.stats.total;
+                totalEl.className = `metric-value ${getMetricClass(status)}`;
+                
+                // Update by severity
+                const criticalEl = document.getElementById('incidents-critical');
+                criticalEl.textContent = data.stats.critical;
+                criticalEl.className = `detail-value ${data.stats.critical > 0 ? 'bad' : 'good'}`;
+                
+                const highEl = document.getElementById('incidents-high');
+                highEl.textContent = data.stats.high;
+                highEl.className = `detail-value ${data.stats.high > 0 ? 'warning' : ''}`;
+                
+                const mediumEl = document.getElementById('incidents-medium');
+                mediumEl.textContent = data.stats.medium;
+                mediumEl.className = 'detail-value';
+                
+                // Update resolved
+                const resolvedEl = document.getElementById('incidents-resolved');
+                resolvedEl.textContent = data.stats.resolved;
+                resolvedEl.className = 'detail-value good';
+                
+                // Update MTTR
+                const mttrEl = document.getElementById('incidents-mttr');
+                mttrEl.textContent = `${data.stats.mttr}m`;
+                mttrEl.className = 'detail-value';
+                
+                console.log('✓ Incidents updated', { 
+                    total: data.stats.total,
+                    critical: data.stats.critical,
+                    cached: data.cached 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update incidents:', error);
+            }
+        }
+
+        /**
+         * Update Performance Card (Card 4)
+         */
+        async function updatePerformance() {
+            try {
+                const response = await fetch(`${API_BASE}/api/performance/metrics`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Update status indicator
+                const indicator = document.getElementById('performance-status-indicator');
+                indicator.className = `status-indicator ${getStatusClass(data.status)}`;
+                
+                // Update response time
+                const responseTimeEl = document.getElementById('performance-response-time');
+                responseTimeEl.textContent = data.metrics.responseTime.formatted;
+                responseTimeEl.className = `metric-value ${getMetricClass(data.status)}`;
+                
+                // Update Apdex
+                const apdexEl = document.getElementById('performance-apdex');
+                apdexEl.textContent = data.metrics.apdex.formatted;
+                apdexEl.className = `detail-value ${
+                    data.metrics.apdex.value >= 0.93 ? 'good' : 
+                    data.metrics.apdex.value >= 0.85 ? 'warning' : 'bad'
+                }`;
+                
+                // Update throughput
+                const throughputEl = document.getElementById('performance-throughput');
+                throughputEl.textContent = data.metrics.throughput.formatted;
+                throughputEl.className = 'detail-value';
+                
+                // Update error rate
+                const errorRateEl = document.getElementById('performance-error-rate');
+                errorRateEl.textContent = data.metrics.errorRate.formatted;
+                errorRateEl.className = `detail-value ${
+                    data.metrics.errorRate.value <= 0.15 ? 'good' :
+                    data.metrics.errorRate.value <= 0.25 ? 'warning' : 'bad'
+                }`;
+                
+                // Update trend
+                const trendEl = document.getElementById('performance-trend');
+                const trendIcon = data.metrics.responseTime.trend === 'down' ? '↓' : '↑';
+                const trendClass = data.metrics.responseTime.trend === 'down' ? 'good' : 'bad';
+                trendEl.textContent = `${trendIcon} ${data.metrics.responseTime.trendPercentage}% vs yesterday`;
+                trendEl.className = `detail-value ${trendClass}`;
+                
+                console.log('✓ Performance updated', { 
+                    responseTime: data.metrics.responseTime.value,
+                    apdex: data.metrics.apdex.value,
+                    cached: data.cached 
+                });
+                
+            } catch (error) {
+                console.error('✗ Failed to update performance:', error);
+            }
+        }
+
+        /**
+         * Initialize dashboard
+         */
+        async function initDashboard() {
+            console.log('🚀 Initializing SysOps Dashboard...');
+            
+            // Initial update
+            updateTimestamp();
+            await updateClusterHealth();
+            await updateDeployments();
+            await updateIncidents();
+            await updatePerformance();
+            
+            // Setup auto-refresh
+            setInterval(() => {
+                updateTimestamp();
+                updateClusterHealth();
+                updateDeployments();
+                updateIncidents();
+                updatePerformance();
+            }, REFRESH_INTERVAL);
+            
+            console.log(`✓ Dashboard initialized. Auto-refresh: ${REFRESH_INTERVAL / 1000}s`);
+        }
+
+        // Start dashboard when page loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDashboard);
+        } else {
+            initDashboard();
+        }
+    </script>
+</body>
+</html>

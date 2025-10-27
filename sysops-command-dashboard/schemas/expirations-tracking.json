@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Expirations & Renewals Tracking",
+  "description": "Schema for tracking certificates, subscriptions, and other items requiring renewal",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total_items": {
+          "type": "integer",
+          "description": "Total items being tracked"
+        },
+        "expiring_soon": {
+          "type": "integer",
+          "description": "Items expiring within threshold (default 30 days)"
+        },
+        "expired": {
+          "type": "integer",
+          "description": "Items that have already expired"
+        },
+        "threshold_days": {
+          "type": "integer",
+          "description": "Days threshold for 'expiring soon' classification"
+        }
+      },
+      "required": ["total_items", "expiring_soon", "expired"]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the item"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["ssl_certificate", "service_plan", "api_key", "domain", "license", "support_contract", "other"],
+            "description": "Type of item being tracked"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name or identifier"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional context or notes"
+          },
+          "expiration_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date when item expires (ISO 8601 format)"
+          },
+          "days_until_expiration": {
+            "type": "integer",
+            "description": "Days remaining until expiration (negative if expired)"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["valid", "expiring_soon", "expired", "renewed"],
+            "description": "Current status of the item"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"],
+            "description": "Business impact severity if not renewed"
+          },
+          "owner": {
+            "type": "string",
+            "description": "Team or person responsible for renewal"
+          },
+          "renewal_status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "completed", "failed", "not_started"],
+            "description": "Current renewal process status"
+          },
+          "auto_renew": {
+            "type": "boolean",
+            "description": "Whether item is configured for automatic renewal"
+          },
+          "notification_sent": {
+            "type": "boolean",
+            "description": "Whether expiration notification has been sent"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Type-specific metadata",
+            "properties": {
+              "issuer": {
+                "type": "string",
+                "description": "For certificates: issuing authority"
+              },
+              "domain": {
+                "type": "string",
+                "description": "For certificates/domains: domain name"
+              },
+              "service_name": {
+                "type": "string",
+                "description": "For service plans: service provider name"
+              },
+              "cost": {
+                "type": "number",
+                "description": "Renewal cost if applicable"
+              },
+              "renewal_url": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL to manage renewal"
+              }
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When tracking record was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When tracking record was last updated"
+          }
+        },
+        "required": ["id", "type", "name", "expiration_date", "status", "severity"]
+      }
+    },
+    "by_type": {
+      "type": "object",
+      "description": "Breakdown of expiring items by type",
+      "properties": {
+        "ssl_certificate": {
+          "type": "integer"
+        },
+        "service_plan": {
+          "type": "integer"
+        },
+        "api_key": {
+          "type": "integer"
+        },
+        "domain": {
+          "type": "integer"
+        },
+        "license": {
+          "type": "integer"
+        },
+        "support_contract": {
+          "type": "integer"
+        },
+        "other": {
+          "type": "integer"
+        }
+      }
+    },
+    "by_severity": {
+      "type": "object",
+      "description": "Breakdown of expiring items by severity",
+      "properties": {
+        "critical": {
+          "type": "integer"
+        },
+        "high": {
+          "type": "integer"
+        },
+        "medium": {
+          "type": "integer"
+        },
+        "low": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "required": ["summary", "items"]
+}
